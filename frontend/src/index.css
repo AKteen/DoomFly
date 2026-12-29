@@ -83,9 +83,9 @@
   --fg: oklch(0.22 0.012 250);
   --fg-muted: oklch(0.4 0.014 250);
   --fg-subtle: oklch(0.48 0.014 250);
-  --accent: #00bfff;
-  --accent-soft: #00bfff24;
-  --on-accent: #041820;
+  --accent: #1a2382;
+  --accent-soft: #1a238224;
+  --on-accent: #ffffff;
   --success: oklch(0.52 0.13 155);
   --on-success: oklch(0.99 0 0);
   --warning: oklch(0.72 0.14 78);
