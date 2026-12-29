@@ -28,15 +28,17 @@ export function VideoList({
       {videos.length === 0 ? (
         <p className="px-4 pb-4 text-xs text-fg-muted">Nothing analysed yet. Upload a clip or run a simulation.</p>
       ) : (
-        <ul className="max-h-80 space-y-2 overflow-y-auto px-2 pb-3">
+        <ul className="max-h-80 space-y-1 overflow-y-auto px-2 pb-3">
           {ordered.map((v) => (
             <li key={v.id}>
               <button
                 onClick={() => onSelect(v.id)}
                 aria-current={v.id === selectedId || undefined}
                 className={cn(
-                  "flex w-full items-center gap-3 border px-3.5 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                  v.id === selectedId ? "border-transparent bg-fg/15" : "border-transparent hover:bg-fg/10",
+                  "flex w-full items-center gap-3 rounded-[3px] border px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  v.id === selectedId
+                    ? "border-accent/35 bg-accent-soft"
+                    : "border-transparent hover:bg-fg/5",
                 )}
               >
                 {isRunning(v) ? (
@@ -47,7 +49,7 @@ export function VideoList({
                   <CircleCheck className="size-4 shrink-0 text-success" aria-label="Done" />
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{v.name}</span>
+                  <span className="block truncate text-sm font-medium text-fg">{v.name}</span>
                   <span className="block text-2xs text-fg-subtle">
                     <time dateTime={v.created_at} title={new Date(v.created_at).toLocaleString()}>
                       {listedAt(v.created_at, now)}

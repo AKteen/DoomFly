@@ -167,21 +167,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b bg-bg/85 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-border/80 bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4">
           <div className="flex items-center gap-3">
             <h1 className="flex items-center gap-2.5">
               <LogoMark className="w-9" />
               <Wordmark className="text-xs sm:text-sm" />
             </h1>
-            <p className="hidden border-l pl-3 text-xs text-fg-subtle md:block">Drone security analyst</p>
+            <p className="hidden border-l border-border pl-3 text-xs text-fg-subtle md:block">Drone security analyst</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="grid size-8 place-items-center border border-border-strong bg-raised text-fg outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-accent"
+              className="grid size-8 place-items-center rounded-[3px] border border-border bg-transparent text-fg-muted outline-none hover:bg-raised hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
             >
               {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
             </button>
@@ -213,7 +213,7 @@ export default function App() {
         </div>
 
         <div className="grid items-stretch lg:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="space-y-4 border-b bg-surface p-4 lg:min-h-[calc(100vh-3.5rem)] lg:border-r lg:border-b-0">
+          <aside className="space-y-4 border-b border-border/80 bg-surface p-4 lg:min-h-[calc(100vh-3.5rem)] lg:border-r lg:border-b-0">
             <NewAnalysis busy={Boolean(running)} offline={connection !== "online"} onStarted={onStarted} />
             <VideoList videos={videos} selectedId={selectedId} onSelect={setSelectedId} />
           </aside>
@@ -252,9 +252,9 @@ export default function App() {
                   type="button"
                   onClick={toggleBuzz}
                   aria-controls="buzz-drawer"
-                  className="hidden border border-r-0 bg-raised px-3 py-2 text-left shadow-raised outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-accent md:block"
+                  className="hidden rounded-l-[3px] border border-r-0 border-border bg-raised px-3 py-2 text-left outline-none hover:bg-sunken focus-visible:ring-2 focus-visible:ring-accent md:block"
                 >
-                  <span className="block text-xs font-bold text-fg">Ask BUZZ</span>
+                  <span className="block text-xs font-semibold text-fg">Ask BUZZ</span>
                   <span className="mt-0.5 block text-2xs text-fg-muted">Questions about this clip</span>
                 </button>
               )}
@@ -264,10 +264,10 @@ export default function App() {
                 aria-expanded={false}
                 aria-controls="buzz-drawer"
                 aria-label="Open BUZZ, questions about this clip"
-                className="relative flex flex-col items-center gap-2 border border-r-0 border-l-2 border-l-accent bg-surface px-2 py-3 text-xs font-bold tracking-[0.12em] outline-none hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"
+                className="relative flex flex-col items-center gap-2 rounded-l-[3px] border border-r-0 border-l-accent bg-surface px-2 py-3 text-xs font-semibold tracking-[0.08em] outline-none hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <span className="absolute top-1.5 left-1.5 size-2 bg-accent" aria-hidden>
-                  {buzzHint && <span className="buzz-ping absolute inset-0 bg-accent" />}
+                <span className="absolute top-1.5 left-1.5 size-2 rounded-[3px] bg-accent" aria-hidden>
+                  {buzzHint && <span className="buzz-ping absolute inset-0 rounded-[3px] bg-accent" />}
                 </span>
                 <BuzzMark className="w-9" />
                 <span className="[writing-mode:vertical-rl]">BUZZ</span>
@@ -278,7 +278,7 @@ export default function App() {
             id="buzz-drawer"
             aria-hidden={!buzzOpen}
             inert={!buzzOpen}
-            className={`fixed top-14 right-0 z-40 h-[calc(100vh-3.5rem)] w-[min(380px,100vw)] border-l bg-surface transition-transform duration-200 ${buzzOpen ? "translate-x-0" : "translate-x-full"}`}
+            className={`fixed top-14 right-0 z-40 h-[calc(100vh-3.5rem)] w-[min(380px,100vw)] border-l border-border/80 bg-surface transition-transform duration-200 ${buzzOpen ? "translate-x-0" : "translate-x-full"}`}
           >
             <ChatPanel
               key={selected.id}
@@ -322,7 +322,7 @@ function Banner({
   return (
     <div
       role="status"
-      className={`flex items-center gap-3 px-4 py-2.5 text-sm font-semibold ${danger ? "bg-danger text-on-danger" : "bg-warning text-on-warning"}`}
+      className={`flex items-center gap-3 rounded-[3px] px-4 py-2.5 text-sm font-medium ${danger ? "bg-danger text-on-danger" : "bg-warning text-on-warning"}`}
     >
       <Icon className={`size-4 shrink-0 ${spin ? "animate-spin" : ""}`} aria-hidden />
       <span className="flex-1">{children}</span>
@@ -359,7 +359,7 @@ function Overview({ video, frames }: { video: Video; frames: Frame[] }) {
                 {video.done}/{video.total}
               </span>
             </div>
-            <div className="h-2 overflow-hidden bg-sunken" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-2 overflow-hidden rounded-[3px] bg-sunken" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
               <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
             </div>
           </div>

@@ -92,7 +92,7 @@ export function FrameGrid({
   };
 
   return (
-    <div className="border-t pt-2">
+    <div className="border-t border-border/80 pt-2">
       <CardHeader
         icon={List}
         iconClassName="text-fg"
@@ -114,7 +114,7 @@ export function FrameGrid({
                 aria-pressed={object === type}
                 onClick={() => setObject(type)}
                 className={cn(
-                  "flex h-8 items-center gap-1.5 border px-2.5 text-xs font-semibold capitalize transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "flex h-8 items-center gap-1.5 rounded-[3px] border px-2.5 text-xs font-medium capitalize transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   object === type ? "border-accent bg-accent text-on-accent" : "border-border text-fg-muted hover:bg-raised hover:text-fg",
                 )}
               >
@@ -132,7 +132,7 @@ export function FrameGrid({
             aria-label="From time"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className="h-7 border border-border-strong bg-sunken px-1.5 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="h-7 rounded-[3px] border border-border bg-sunken px-1.5 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <span>to</span>
           <input
@@ -141,7 +141,7 @@ export function FrameGrid({
             aria-label="To time"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="h-7 border border-border-strong bg-sunken px-1.5 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="h-7 rounded-[3px] border border-border bg-sunken px-1.5 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
         </div>
         <label className="flex items-center gap-1.5 text-xs text-fg-muted">
@@ -160,16 +160,16 @@ export function FrameGrid({
       {shown.length === 0 ? (
         <p className="px-1 pb-6 text-sm text-fg-muted">{frames.length ? "No events match these filters." : "No frames yet."}</p>
       ) : (
-        <div className="max-h-[44rem] overflow-auto border-t">
+        <div className="max-h-[44rem] overflow-auto rounded-[3px] border border-border/80">
           <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-            <thead className="sticky top-0 bg-bg text-2xs font-semibold tracking-wide text-fg-subtle uppercase">
-              <tr className="border-b">
-                <th className="px-6 py-4 font-semibold">Time</th>
-                <th className="px-6 py-4 font-semibold">Offset</th>
-                <th className="px-6 py-4 font-semibold">Zone</th>
-                <th className="px-6 py-4 font-semibold">Objects</th>
-                <th className="px-6 py-4 font-semibold">Event</th>
-                <th className="px-6 py-4 text-right font-semibold">Status</th>
+            <thead className="sticky top-0 bg-bg text-2xs font-medium tracking-wide text-fg-subtle uppercase">
+              <tr className="border-b border-border/80">
+                <th className="px-4 py-2.5 font-medium">Time</th>
+                <th className="px-4 py-2.5 font-medium">Offset</th>
+                <th className="px-4 py-2.5 font-medium">Zone</th>
+                <th className="px-4 py-2.5 font-medium">Objects</th>
+                <th className="px-4 py-2.5 font-medium">Event</th>
+                <th className="px-4 py-2.5 text-right font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -178,35 +178,35 @@ export function FrameGrid({
                 return (
                   <tr
                     key={f.id}
-                    className={cn("border-b last:border-b-0", alert && "bg-danger/15")}
+                    className={cn("border-b border-border/70 last:border-b-0 hover:bg-raised/40", alert && "bg-danger/10")}
                   >
-                    <td className="px-6 py-5 whitespace-nowrap">
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <button
                         onClick={() => onOpen(f)}
-                        className="font-mono font-semibold text-fg tabular-nums outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
+                        className="font-mono font-medium text-fg tabular-nums outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {clock(f.ts)}
                       </button>
                     </td>
-                    <td className="px-6 py-5 font-mono text-fg-muted tabular-nums whitespace-nowrap">+{f.sec}s</td>
-                    <td className="px-6 py-5 whitespace-nowrap">
+                    <td className="px-4 py-3 font-mono text-fg-muted tabular-nums whitespace-nowrap">+{f.sec}s</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5 text-fg-muted">
                         <MapPin className="size-3 text-fg" aria-hidden />
                         {zoneLabel(f.zone)}
                       </span>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-3">
                       <span className="flex flex-wrap gap-2">
-                        {f.image_url && <img src={f.image_url} alt="" className="h-8 w-12 object-cover" />}
+                        {f.image_url && <img src={f.image_url} alt="" className="h-8 w-12 rounded-[3px] object-cover" />}
                         {f.objects.length ? f.objects.map((o, i) => <ObjectChip key={i} obj={o} />) : <span className="text-fg-subtle">None</span>}
                       </span>
                     </td>
-                    <td className="max-w-md px-6 py-5">
+                    <td className="max-w-md px-4 py-3">
                       <button onClick={() => onOpen(f)} className="text-left text-sm text-fg outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
                         {f.description}
                       </button>
                     </td>
-                    <td className="px-6 py-5 text-right">
+                    <td className="px-4 py-3 text-right">
                       {alert ? <Badge tone="danger">Alert</Badge> : <Badge tone="success">Logged</Badge>}
                     </td>
                   </tr>
@@ -235,12 +235,12 @@ export function FrameDialog({ frame, onClose }: { frame: Frame | null; onClose: 
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label="Frame details"
-      className="m-auto w-[min(720px,calc(100vw-2rem))] border bg-surface p-0 text-fg backdrop:bg-black/70"
+      className="m-auto w-[min(720px,calc(100vw-2rem))] rounded-[3px] border border-border bg-surface p-0 text-fg backdrop:bg-black/70"
     >
       {frame && (
         <div>
           <div className="flex items-center justify-between px-4 py-3">
-            <p className="text-sm font-bold">
+            <p className="text-sm font-semibold">
               Frame {frame.id} · <span className="tabular-nums">{clock(frame.ts)}</span> · {zoneLabel(frame.zone)}
             </p>
             <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
