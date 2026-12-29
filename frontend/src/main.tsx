@@ -1,4 +1,4 @@
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/instrument-sans";
 import "@fontsource/michroma/latin-400.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -71,7 +71,7 @@ export function NewAnalysis({ busy, offline, onStarted }: { busy: boolean; offli
 
   return (
     <div>
-      <div role="tablist" aria-label="Analysis type" className="m-3 grid grid-cols-2 gap-1 rounded-[3px] bg-sunken p-1">
+      <div role="tablist" aria-label="Analysis type" className="m-3 grid grid-cols-2 gap-1 rounded-[7px] bg-sunken p-1">
         {(
           [
             ["upload", "Upload", Upload],
@@ -87,7 +87,7 @@ export function NewAnalysis({ busy, offline, onStarted }: { busy: boolean; offli
               setError(null);
             }}
             className={cn(
-              "flex h-8 items-center justify-center gap-1.5 rounded-[3px] text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              "flex h-8 items-center justify-center gap-1.5 rounded-[7px] text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
               tab === id ? "bg-accent text-on-accent" : "text-fg-muted hover:bg-raised/70 hover:text-fg",
             )}
           >
@@ -135,7 +135,7 @@ export function NewAnalysis({ busy, offline, onStarted }: { busy: boolean; offli
                   setTelemetry(null);
                 }
               }}
-              className="mt-1 h-8 w-full rounded-[3px] border border-border bg-sunken px-2 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-1 h-8 w-full rounded-[7px] border border-border bg-sunken px-2 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <option value="">Choose a sample</option>
               {presets.map((p) => (
@@ -161,7 +161,7 @@ export function NewAnalysis({ busy, offline, onStarted }: { busy: boolean; offli
                 setPresetId(p.id);
                 setSimText(toText(p));
               }}
-              className="mt-1 h-8 w-full rounded-[3px] border border-border bg-sunken px-2 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-1 h-8 w-full rounded-[7px] border border-border bg-sunken px-2 text-xs text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {presets.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -186,7 +186,7 @@ export function NewAnalysis({ busy, offline, onStarted }: { busy: boolean; offli
 
         {busy && !sending && <p className="text-xs text-fg-muted">One analysis runs at a time. Wait for the current one to finish.</p>}
         {error && (
-          <p role="alert" className="rounded-[3px] bg-danger px-3 py-2 text-xs font-medium text-on-danger">
+          <p role="alert" className="rounded-[7px] bg-danger px-3 py-2 text-xs font-medium text-on-danger">
             {error}
           </p>
         )}

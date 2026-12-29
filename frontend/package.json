@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource/michroma": "^6.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

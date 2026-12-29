@@ -17,7 +17,7 @@
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
   --font-wordmark: "Eurostile Extended", "Michroma", "Arial Black", sans-serif;
-  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
@@ -59,6 +59,10 @@
   --accent: #00bfff;
   --accent-soft: #00bfff1f;
   --on-accent: #041820;
+  --ok-bar: oklch(0.3 0.05 151);
+  --ok-bar-fg: #b8ffb8;
+  --buzz-panel: var(--surface);
+  --buzz-bubble: var(--raised);
   --success: oklch(0.62 0.14 155);
   --on-success: oklch(0.99 0 0);
   --warning: oklch(0.78 0.14 78);
@@ -86,6 +90,10 @@
   --accent: #1a2382;
   --accent-soft: #1a238224;
   --on-accent: #ffffff;
+  --ok-bar: #b8ffb8;
+  --ok-bar-fg: oklch(0.3 0.05 151);
+  --buzz-panel: #ffffff;
+  --buzz-bubble: #e7ebef;
   --success: oklch(0.52 0.13 155);
   --on-success: oklch(0.99 0 0);
   --warning: oklch(0.72 0.14 78);
@@ -103,7 +111,19 @@
   *,
   *::before,
   *::after {
-    border-radius: 3px !important;
+    border-radius: 7px !important;
+  }
+  .buzz-fab,
+  .buzz-fab * {
+    border-radius: 9999px !important;
+  }
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    border-radius: 0 !important;
   }
   * {
     border-color: var(--border);
@@ -117,6 +137,9 @@
 }
 
 [data-theme="light"] .theme-mark {
+  filter: invert(1);
+}
+[data-theme="dark"] .buzz-fab img {
   filter: invert(1);
 }
 

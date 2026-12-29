@@ -16,7 +16,7 @@ export function Badge({ tone = "neutral", className, ...props }: ComponentProps<
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-[3px] px-1.5 py-0.5 text-2xs font-bold leading-4 [&_svg]:size-3",
+        "inline-flex items-center gap-1 rounded-[7px] px-1.5 py-0.5 text-2xs font-bold leading-4 [&_svg]:size-3",
         tones[tone],
         className,
       )}

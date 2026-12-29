@@ -52,7 +52,7 @@ export function ChatPanel({
   }
 
   return (
-    <Card className="flex h-full flex-col border-0 shadow-none">
+    <Card className="flex h-full flex-col border-0 bg-[var(--buzz-panel)] shadow-none">
       <div className="flex items-center justify-between gap-3 border-b border-border/80 px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold tracking-[0.06em]">
           <BuzzMark className="w-9" />
@@ -63,13 +63,13 @@ export function ChatPanel({
             <button
               type="button"
               aria-label="About BUZZ"
-              className="grid size-7 place-items-center rounded-[3px] text-fg-muted outline-none hover:bg-raised hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
+              className="grid size-7 place-items-center rounded-[7px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Info className="size-4" aria-hidden />
             </button>
             <span
               role="tooltip"
-              className="pointer-events-none absolute top-full right-0 z-10 mt-2 hidden w-64 rounded-[3px] border border-border bg-raised p-3 text-xs leading-relaxed text-fg group-hover:block group-focus-within:block"
+              className="pointer-events-none absolute top-full right-0 z-10 mt-2 hidden w-64 rounded-[7px] border border-border bg-[var(--buzz-panel)] p-3 text-xs leading-relaxed text-fg group-hover:block group-focus-within:block"
             >
               BUZZ answers questions about the selected clip. Ask what was seen, when it happened, which zone it was in, and what to do about an alert. Answers come from the saved events and cite the frames they use.
             </span>
@@ -78,7 +78,7 @@ export function ChatPanel({
             type="button"
             onClick={onClose}
             aria-label="Close BUZZ"
-            className="grid size-7 place-items-center rounded-[3px] text-fg-muted outline-none hover:bg-raised hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
+            className="grid size-7 place-items-center rounded-[7px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -96,7 +96,7 @@ export function ChatPanel({
                   <button
                     key={s}
                     onClick={() => ask(s)}
-                    className="flex items-center gap-1.5 rounded-[3px] border border-border/80 bg-transparent px-2.5 py-1.5 text-left text-xs text-fg-muted transition-colors outline-none hover:bg-raised hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
+                    className="flex items-center gap-1.5 rounded-[7px] border border-border/80 bg-transparent px-2.5 py-1.5 text-left text-xs text-fg-muted transition-colors outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Sparkles className="size-3.5 text-accent" aria-hidden />
                     {s}
@@ -110,8 +110,8 @@ export function ChatPanel({
           <div key={i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
             <div
               className={cn(
-                "max-w-[90%] rounded-[3px] px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap",
-                m.role === "user" ? "bg-accent text-on-accent" : "bg-raised",
+                "max-w-[90%] rounded-[7px] px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap",
+                m.role === "user" ? "bg-accent text-on-accent" : "bg-[var(--buzz-bubble)]",
                 m.error && "bg-danger text-on-danger",
               )}
             >
@@ -122,7 +122,7 @@ export function ChatPanel({
                     <button
                       key={c.frame_id}
                       onClick={() => onOpenFrame(c.frame_id)}
-                      className="rounded-[3px] bg-accent px-1.5 py-0.5 text-2xs font-semibold text-on-accent tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="rounded-[7px] bg-accent px-1.5 py-0.5 text-2xs font-semibold text-on-accent tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       #{c.frame_id} · {clock(c.ts)}
                     </button>
@@ -139,7 +139,7 @@ export function ChatPanel({
         )}
       </div>
       <div className="border-t border-border/80 p-3">
-        <ChatInput value={input} onChange={(e) => setInput(e.target.value)} onSubmit={() => ask(input)} loading={loading}>
+        <ChatInput value={input} onChange={(e) => setInput(e.target.value)} onSubmit={() => ask(input)} loading={loading} className="bg-[var(--buzz-panel)]">
           <ChatInputTextArea placeholder="Ask a question" aria-label="Question" maxLength={1000} disabled={!ready} />
           <ChatInputSubmit />
         </ChatInput>

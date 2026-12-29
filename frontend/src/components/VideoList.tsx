@@ -35,10 +35,10 @@ export function VideoList({
                 onClick={() => onSelect(v.id)}
                 aria-current={v.id === selectedId || undefined}
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-[3px] border px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "flex w-full items-center gap-3 rounded-[7px] px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   v.id === selectedId
-                    ? "border-accent/35 bg-accent-soft"
-                    : "border-transparent hover:bg-fg/5",
+                    ? "bg-accent-soft"
+                    : "hover:bg-fg/5",
                 )}
               >
                 {isRunning(v) ? (
