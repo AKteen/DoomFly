@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { AlertList } from "@/components/AlertList";
 import { ChatPanel } from "@/components/ChatPanel";
 import { FrameDialog, FrameGrid } from "@/components/FrameGrid";
+import emptyHero from "@/assets/empty-hero.webp";
 import { BuzzMark, LogoMark, Wordmark } from "@/components/Logo";
 import { NewAnalysis } from "@/components/NewAnalysis";
 import { Badge } from "@/components/ui/badge";
@@ -225,15 +226,14 @@ export default function App() {
               <FrameGrid key={selected.id} videoId={selected.id} frames={frames} alertFrameIds={alertFrameIds} onOpen={setOpenFrame} />
             </div>
           ) : (
-            <div className="grid min-h-80 place-items-center rounded-[7px] bg-raised p-8 text-center">
-              <div className="max-w-sm space-y-2">
-                <div className="mb-6 flex flex-col items-center gap-3">
-                  <LogoMark className="w-40" />
-                  <Wordmark className="text-lg" />
-                </div>
-                <h2 className="text-lg font-bold">Know what happened at your gate</h2>
-                <p className="text-sm text-fg-muted">
-                  Upload a drone clip with its telemetry, or try one of the simulations, to get events, alerts and answers.
+            <div className="relative min-h-80 overflow-hidden rounded-[7px] bg-raised lg:min-h-[calc(100vh-5.5rem)]">
+              <img src={emptyHero} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
+              <LogoMark className="absolute top-5 left-5 w-16" />
+              <div className="absolute inset-x-0 bottom-0 space-y-2 p-6 sm:p-8">
+                <h2 className="text-lg font-bold text-white">See beyond the footage. Uncover every threat.</h2>
+                <p className="max-w-2xl text-sm text-white/80">
+                  Turn drone footage and telemetry into actionable intelligence. Detect suspicious activity, uncover critical events and make informed security decisions.
                 </p>
               </div>
             </div>

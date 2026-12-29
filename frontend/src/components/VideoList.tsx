@@ -24,7 +24,7 @@ export function VideoList({
 
   return (
     <div>
-      <CardHeader icon={History} title="Analyses" action={<span className="text-xs text-fg-subtle">{videos.length}</span>} />
+      <CardHeader icon={History} title="Analyses" />
       {videos.length === 0 ? (
         <p className="px-4 pb-4 text-xs text-fg-muted">Nothing analysed yet. Upload a clip or run a simulation.</p>
       ) : (

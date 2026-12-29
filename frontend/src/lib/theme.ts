@@ -11,7 +11,7 @@ export function readTheme(): Theme {
   } catch {
     /* private mode can block storage */
   }
-  return "dark";
+  return "light";
 }
 
 export function applyTheme(theme: Theme) {
