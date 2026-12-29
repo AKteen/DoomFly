@@ -1,0 +1,34 @@
+[
+  {
+    "id": "walk_past",
+    "name": "Walk past once",
+    "clip": "clips/clip1_walk_past.mp4",
+    "telemetry": "telemetry/walk_past.json",
+    "simulate": "simulate/walk_past.json",
+    "expect": "Log only"
+  },
+  {
+    "id": "walk_past_night",
+    "name": "Walk past at midnight",
+    "clip": "clips/clip1_walk_past.mp4",
+    "telemetry": "telemetry/walk_past_night.json",
+    "simulate": "simulate/walk_past_night.json",
+    "expect": "Night person alert"
+  },
+  {
+    "id": "loiter_repeat",
+    "name": "Loitering and repeat passing",
+    "clip": "clips/clip2_loiter_repeat.mp4",
+    "telemetry": "telemetry/loiter_repeat.json",
+    "simulate": "simulate/loiter_repeat.json",
+    "expect": "Loitering and repeat passing alerts"
+  },
+  {
+    "id": "bike_twice",
+    "name": "Bike in and out twice",
+    "clip": "clips/clip3_bike_twice.mp4",
+    "telemetry": "telemetry/bike_twice.json",
+    "simulate": "simulate/bike_twice.json",
+    "expect": "Direction and repeat vehicle alert"
+  }
+]

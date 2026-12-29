@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* Uses Eurostile Extended Bold when it is installed; Michroma is the fallback. */
+@font-face {
+  font-family: "Eurostile Extended";
+  font-weight: 700;
+  src:
+    local("EurostileExtended-Bold"),
+    local("Eurostile Extended Bold"),
+    local("EurostileExt-Bold"),
+    local("Eurostile Ext Bold"),
+    local("Eurostile-BoldExtended"),
+    local("Eurostile Bold Extended");
+}
+
+@theme inline {
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --font-wordmark: "Eurostile Extended", "Michroma", "Arial Black", sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-info: var(--info);
+  --color-on-info: var(--on-info);
+  --shadow-raised: var(--sh-raised);
+  --shadow-key: var(--sh-key);
+  --shadow-ink: 0 4px 14px oklch(0 0 0 / 0.4);
+  --ease-hairline: var(--ease-hairline);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --surface: oklch(0.185 0.009 250);
+  --raised: oklch(0.22 0.01 250);
+  --sunken: oklch(0.13 0.007 250);
+  --border: oklch(0.27 0.01 250);
+  --border-strong: oklch(0.35 0.012 250);
+  --fg: oklch(0.96 0.004 250);
+  --fg-muted: oklch(0.74 0.012 250);
+  --fg-subtle: oklch(0.62 0.012 250);
+  --accent: #00bfff;
+  --accent-soft: #00bfff1f;
+  --on-accent: #041820;
+  --success: oklch(0.62 0.14 155);
+  --on-success: oklch(0.99 0 0);
+  --warning: oklch(0.78 0.14 78);
+  --on-warning: oklch(0.2 0.03 70);
+  --danger: oklch(0.58 0.19 25);
+  --on-danger: oklch(0.99 0 0);
+  --info: oklch(0.58 0.13 250);
+  --on-info: oklch(0.99 0 0);
+  --sh-raised: inset 0 1px 0 0 oklch(1 0 0 / 0.04), 0 1px 2px 0 oklch(0 0 0 / 0.3);
+  --sh-key: inset 0 1px 0 0 oklch(1 0 0 / 0.06), 0 1px 0 0 oklch(0 0 0 / 0.35);
+  --ease-hairline: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #e7ebef;
+  --raised: #ffffff;
+  --sunken: #dde3e8;
+  --border: #cfd6dd;
+  --border-strong: #aeb8c2;
+  --fg: oklch(0.22 0.012 250);
+  --fg-muted: oklch(0.4 0.014 250);
+  --fg-subtle: oklch(0.48 0.014 250);
+  --accent: #00bfff;
+  --accent-soft: #00bfff24;
+  --on-accent: #041820;
+  --success: oklch(0.52 0.13 155);
+  --on-success: oklch(0.99 0 0);
+  --warning: oklch(0.72 0.14 78);
+  --on-warning: oklch(0.22 0.03 70);
+  --danger: oklch(0.52 0.19 25);
+  --on-danger: oklch(0.99 0 0);
+  --info: oklch(0.5 0.13 250);
+  --on-info: oklch(0.99 0 0);
+  --sh-raised: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 1px 2px 0 oklch(0 0 0 / 0.08);
+  --sh-key: inset 0 1px 0 0 oklch(1 0 0 / 0.8), 0 1px 0 0 oklch(0 0 0 / 0.06);
+  --ease-hairline: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+  * {
+    border-color: var(--border);
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+[data-theme="light"] .theme-mark {
+  filter: invert(1);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+@keyframes dash-march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes buzz-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.buzz-ping {
+  animation: buzz-ping 1.6s ease-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

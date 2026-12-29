@@ -1,0 +1,66 @@
+{
+  "name": "Demo: Walk past once",
+  "telemetry": {
+    "start_time": "2026-12-28T14:00:00",
+    "points": [
+      {
+        "sec": 0,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 5,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 10,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 15,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      }
+    ]
+  },
+  "frames": [
+    {
+      "sec": 0,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 2,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 4,
+      "text": "A person in a blue jacket walks towards the camera past the gate."
+    },
+    {
+      "sec": 6,
+      "text": "A person in a blue jacket walks towards the camera past the gate."
+    },
+    {
+      "sec": 8,
+      "text": "A person in a blue jacket walks away from the camera."
+    },
+    {
+      "sec": 10,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 12,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 14,
+      "text": "The main gate is empty with no people or vehicles in view."
+    }
+  ]
+}

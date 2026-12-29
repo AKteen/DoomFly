@@ -1,0 +1,112 @@
+{
+  "name": "Demo: Bike in and out twice",
+  "telemetry": {
+    "start_time": "2026-12-28T16:00:00",
+    "points": [
+      {
+        "sec": 0,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 5,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 10,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 15,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 20,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 25,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 30,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      }
+    ]
+  },
+  "frames": [
+    {
+      "sec": 0,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 2,
+      "text": "A rider on a red bicycle rides towards the camera through the gate."
+    },
+    {
+      "sec": 4,
+      "text": "A rider on a red bicycle rides towards the camera through the gate."
+    },
+    {
+      "sec": 6,
+      "text": "A rider on a red bicycle rides away from the camera."
+    },
+    {
+      "sec": 8,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 10,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 12,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 14,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 16,
+      "text": "A rider on a red bicycle rides towards the camera through the gate."
+    },
+    {
+      "sec": 18,
+      "text": "A rider on a red bicycle rides towards the camera through the gate."
+    },
+    {
+      "sec": 20,
+      "text": "A rider on a red bicycle rides away from the camera."
+    },
+    {
+      "sec": 22,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 24,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 26,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 28,
+      "text": "The main gate is empty with no people or vehicles in view."
+    }
+  ]
+}

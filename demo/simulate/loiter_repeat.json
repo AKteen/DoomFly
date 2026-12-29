@@ -1,0 +1,208 @@
+{
+  "name": "Demo: Loitering and repeat passing",
+  "telemetry": {
+    "start_time": "2026-12-28T15:00:00",
+    "points": [
+      {
+        "sec": 0,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 5,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 10,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 15,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 20,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 25,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 30,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 35,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 40,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 45,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 50,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 55,
+        "lat": 18.52042,
+        "lon": 73.8567,
+        "alt": 20
+      },
+      {
+        "sec": 60,
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "alt": 20
+      }
+    ]
+  },
+  "frames": [
+    {
+      "sec": 0,
+      "text": "A person in a grey hoodie walks towards the camera past the gate."
+    },
+    {
+      "sec": 2,
+      "text": "A person in a grey hoodie walks towards the camera past the gate."
+    },
+    {
+      "sec": 4,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 6,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 8,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 10,
+      "text": "A person in a grey hoodie walks away from the camera."
+    },
+    {
+      "sec": 12,
+      "text": "A person in a grey hoodie walks away from the camera."
+    },
+    {
+      "sec": 14,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 16,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 18,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 20,
+      "text": "A person in a grey hoodie walks towards the camera."
+    },
+    {
+      "sec": 22,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 24,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 26,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 28,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 30,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 32,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 34,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 36,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 38,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 40,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 42,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 44,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 46,
+      "text": "A person in a grey hoodie is standing still beside the gate."
+    },
+    {
+      "sec": 48,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 50,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 52,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 54,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 56,
+      "text": "The main gate is empty with no people or vehicles in view."
+    },
+    {
+      "sec": 58,
+      "text": "The main gate is empty with no people or vehicles in view."
+    }
+  ]
+}
