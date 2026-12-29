@@ -52,7 +52,7 @@ function ChatInput({
 			<div
 				className={cn(
 					variant === "default" &&
-						"flex items-end gap-2 w-full p-1.5 border border-border-strong bg-surface focus-within:ring-2 focus-within:ring-accent/40 focus-within:outline-none",
+						"flex items-end gap-2 w-full rounded-[3px] p-1.5 border border-border bg-surface focus-within:ring-2 focus-within:ring-accent/30 focus-within:outline-none",
 					variant === "unstyled" && "flex items-start gap-2 w-full",
 					className,
 				)}
@@ -112,7 +112,7 @@ function ChatInputTextArea({
 			onChange={onChange}
 			onKeyDown={handleKeyDown}
 			className={cn(
-				"max-h-32 min-h-0 resize-none overflow-x-hidden bg-transparent",
+				"max-h-32 min-h-0 resize-none overflow-x-hidden rounded-[3px] bg-transparent",
 				variant === "unstyled" &&
 					"border-none focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none",
 				className,

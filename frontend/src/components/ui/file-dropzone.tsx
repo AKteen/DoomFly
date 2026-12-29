@@ -282,10 +282,10 @@ function FileDropzone({
             add(e.dataTransfer.files);
         }}
         className={cn(
-          "group/drop relative isolate flex w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden px-4 py-5 text-center outline-none",
+          "group/drop relative isolate flex w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-[3px] px-4 py-5 text-center outline-none",
           "bg-surface transition-[background-color] duration-[140ms] ease-hairline",
-          "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-          !over && "hover:bg-sunken/60",
+          "focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+          !over && "hover:bg-sunken/50",
           over && !reject && "bg-accent-soft",
           reject && "bg-[color-mix(in_oklch,var(--danger)_6%,var(--surface))]",
           disabled && "pointer-events-none opacity-50",
@@ -299,7 +299,7 @@ function FileDropzone({
           <rect
             width="100%"
             height="100%"
-            rx="0"
+            rx="3"
             fill="none"
             strokeWidth="1"
             strokeDasharray="6 5"
@@ -309,7 +309,7 @@ function FileDropzone({
                 ? "stroke-danger"
                 : over
                   ? "stroke-accent"
-                  : "stroke-border-strong group-hover/drop:stroke-fg-subtle",
+                  : "stroke-border group-hover/drop:stroke-border-strong",
               over && !reject && "animate-[dash-march_0.6s_linear_infinite]",
             )}
           />
@@ -324,11 +324,11 @@ function FileDropzone({
         />
         <span
           className={cn(
-            "grid size-10 place-items-center border shadow-key transition-[transform,background-color,border-color,color] duration-200 ease-hairline",
+            "grid size-10 place-items-center rounded-[3px] border transition-[transform,background-color,border-color,color] duration-200 ease-hairline",
             reject
               ? "border-danger/40 bg-surface text-danger"
               : over
-                ? "-translate-y-1 border-accent bg-accent text-on-accent shadow-ink"
+                ? "-translate-y-1 border-accent bg-accent text-on-accent"
                 : "border-border bg-raised text-fg-muted group-hover/drop:-translate-y-0.5 group-hover/drop:text-fg",
           )}
         >
@@ -355,7 +355,7 @@ function FileDropzone({
               )
             ) : (
               <>
-                <span className="font-medium text-fg underline decoration-border-strong underline-offset-[3px] transition-colors group-hover/drop:decoration-fg-subtle">
+                <span className="font-medium text-fg underline decoration-border underline-offset-[3px] transition-colors group-hover/drop:decoration-border-strong">
                   Browse
                 </span>{" "}
                 or drag here{hintText ? ` · ${hintText}` : ""}
@@ -404,13 +404,13 @@ function FileRow({
     <li
       data-status={f.status}
       className={cn(
-        "group/file relative flex animate-[rise-in_220ms_var(--ease-hairline)_both] items-center gap-3 overflow-hidden border bg-surface p-2.5 pr-3 shadow-raised",
+        "group/file relative flex animate-[rise-in_220ms_var(--ease-hairline)_both] items-center gap-3 overflow-hidden rounded-[3px] border bg-surface p-2.5 pr-3",
         error
           ? "border-[color-mix(in_oklch,var(--danger)_40%,transparent)]"
           : "border-border",
       )}
     >
-      <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden border border-border bg-sunken">
+      <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-[3px] border border-border bg-sunken">
         {f.preview ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={f.preview} alt="" className="size-full object-cover" />
@@ -426,7 +426,7 @@ function FileRow({
             {f.file.name}
           </p>
           {done ? (
-            <span className="grid size-4 shrink-0 animate-[pop-in_280ms_var(--ease-hairline)_both] place-items-center bg-success text-on-success">
+            <span className="grid size-4 shrink-0 animate-[pop-in_280ms_var(--ease-hairline)_both] place-items-center rounded-[3px] bg-success text-on-success">
               <CheckIcon className="size-2.5" strokeWidth={3} />
             </span>
           ) : null}
@@ -447,7 +447,7 @@ function FileRow({
           type="button"
           onClick={onRetry}
           aria-label={`Retry ${f.file.name}`}
-          className="grid size-7 place-items-center text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
+          className="grid size-7 place-items-center rounded-[3px] text-fg-muted outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent/50"
         >
           <RotateCwIcon className="size-3.5" />
         </button>
@@ -456,7 +456,7 @@ function FileRow({
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${f.file.name}`}
-        className="grid size-7 place-items-center text-fg-subtle outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
+        className="grid size-7 place-items-center rounded-[3px] text-fg-subtle outline-none hover:bg-sunken hover:text-fg focus-visible:ring-2 focus-visible:ring-accent/50"
       >
         <XIcon className="size-3.5" />
       </button>
