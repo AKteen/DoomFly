@@ -102,13 +102,14 @@ def summarise(frames: list[dict], alerts: list[dict], client: groq.Groq | None =
     events = "\n".join(_frame_line(f) for f in readable)
     alert_lines = "\n".join(f"- {a['severity'].upper()} {a['rule']}: {a['message']}" for a in alerts) or "None"
     prompt = (
-        "Write a short security summary (2 to 4 sentences) for a property owner. "
-        "Mention what was seen, where and when, and any alerts. Use only the facts below. "
-        "Do not claim that separate sightings are the same person. Plain text only.\n\n"
+        "Write a security summary for a property owner in exactly two short sentences, about 40 words total. "
+        "The first sentence says what was seen, where, and when. "
+        "The second sentence names the alert that was raised, or says that no alert was raised. "
+        "Use only the facts below. Do not claim that separate sightings are the same person. Plain text only.\n\n"
         f"Frames:\n{events}\n\nAlerts:\n{alert_lines}"
     )
     try:
-        response = _text_completion([{"role": "user", "content": prompt}], client, max_completion_tokens=800)
+        response = _text_completion([{"role": "user", "content": prompt}], client, max_completion_tokens=600)
         text = (response.choices[0].message.content or "").strip()
         return text or fallback_summary(frames, alerts)
     except Exception:
