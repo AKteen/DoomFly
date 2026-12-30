@@ -1,4 +1,5 @@
 # Doomfly: Drone Security Analyst Agent
+<img width="1774" height="887" alt="Futuristic White Winged D Emblem" src="https://github.com/user-attachments/assets/b1b23514-87b8-4d86-9fe0-760dc93ac00e" />
 
 Doomfly turns a short drone or gate clip, plus its telemetry, into a searchable event log. It raises alerts with a severity and a recommended action, and BUZZ answers questions about what was seen.
 
